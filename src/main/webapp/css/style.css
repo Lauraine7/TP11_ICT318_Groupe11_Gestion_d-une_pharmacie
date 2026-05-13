@@ -1,0 +1,236 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    color: #333;
+    font-size: 14px;
+}
+
+/* Layout */
+.layout { display: flex; min-height: 100vh; }
+
+/* Sidebar */
+.sidebar {
+    width: 210px;
+    background: #fff;
+    border-right: 1px solid #e0e0e0;
+    padding: 1.5rem 1rem;
+    flex-shrink: 0;
+}
+
+.sidebar-logo {
+    font-size: 18px;
+    font-weight: bold;
+    color: #2563eb;
+    margin-bottom: 2rem;
+    padding-left: 8px;
+}
+
+.nav-item {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 6px;
+    color: #555;
+    text-decoration: none;
+    margin-bottom: 4px;
+    transition: background 0.2s;
+}
+
+.nav-item:hover, .nav-item.active {
+    background: #eff6ff;
+    color: #2563eb;
+    font-weight: 500;
+}
+
+/* Contenu principal */
+.main-content {
+    flex: 1;
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+/* Topbar */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.topbar h1 { font-size: 20px; font-weight: 600; }
+
+.badge-active {
+    background: #dcfce7;
+    color: #16a34a;
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+/* Cartes stats */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stat-label { font-size: 12px; color: #6b7280; }
+.stat-value { font-size: 26px; font-weight: 600; }
+.stat-sub   { font-size: 11px; color: #16a34a; }
+.stat-sub.blue   { color: #2563eb; }
+.stat-sub.orange { color: #d97706; }
+.stat-value.orange { color: #d97706; }
+
+/* Section header */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+.section-header h2 { font-size: 15px; font-weight: 600; }
+
+/* Tableau */
+.table {
+    width: 100%;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    border-collapse: collapse;
+    overflow: hidden;
+}
+
+.table th {
+    background: #f9fafb;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 500;
+    color: #6b7280;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 13px;
+}
+
+.table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.table tr:last-child td { border-bottom: none; }
+.table tr:hover td { background: #f9fafb; }
+
+/* Pills / badges */
+.pill {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+.pill.green  { background: #dcfce7; color: #16a34a; }
+.pill.orange { background: #fef3c7; color: #d97706; }
+.pill.red    { background: #fee2e2; color: #dc2626; }
+
+/* Boutons */
+.btn {
+    padding: 7px 16px;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    background: #fff;
+    cursor: pointer;
+    font-size: 13px;
+    color: #374151;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s;
+}
+
+.btn:hover { background: #f3f4f6; }
+
+.btn-primary {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+}
+
+.btn-primary:hover { background: #1d4ed8; }
+
+.btn-danger {
+    background: #fff;
+    color: #dc2626;
+    border-color: #fca5a5;
+}
+
+.btn-danger:hover { background: #fee2e2; }
+
+.btn-sm { padding: 4px 10px; font-size: 12px; margin-right: 4px; }
+
+/* Barre recherche */
+.search-bar { margin-bottom: 1rem; }
+.input-search {
+    width: 300px;
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 13px;
+    outline: none;
+}
+.input-search:focus { border-color: #2563eb; }
+
+/* Formulaire */
+.form-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 2rem;
+    max-width: 700px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.form-group label { font-size: 13px; font-weight: 500; color: #374151; }
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 13px;
+    outline: none;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: #2563eb; }
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 1rem;
+}
